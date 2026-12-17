@@ -1,0 +1,8 @@
+{
+  "membership_number": "000000000",
+  "people": ["First Last", "Partner Last"],
+  "from": "you@gmail.com",
+  "mode": "list",
+  "start": "2026-01-01",
+  "invoice_date_is_service": []
+}

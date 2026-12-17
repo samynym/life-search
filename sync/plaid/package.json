@@ -1,0 +1,12 @@
+{
+  "name": "plaid-smoke",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sandbox": "node --env-file=.env sandbox.mjs",
+    "link": "node --env-file=.env link-server.mjs"
+  },
+  "dependencies": {
+    "plaid": "^41.0.0"
+  }
+}

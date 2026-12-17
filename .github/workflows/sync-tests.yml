@@ -1,0 +1,30 @@
+name: sync-tests
+on:
+  pull_request:
+    paths: ["sync/**", ".github/workflows/sync-tests.yml"]
+  push:
+    branches: [main]
+    paths: ["sync/**", ".github/workflows/sync-tests.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    defaults:
+      run:
+        working-directory: sync
+    runs-on: macos-15-intel   # needs a Mac for Apple text recognition; the Apple-chip machines had no capacity
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      # only what the tests import, at the versions the Mac job uses (except cryptography: its pinned version has no Intel build)
+      - run: |
+          grep -E '^(pypdf|pyobjc-framework|pillow)' requirements-mac.txt > "$RUNNER_TEMP/r.txt"
+          pip install --only-binary :all: -r "$RUNNER_TEMP/r.txt"
+      - run: python -m unittest discover -s tests

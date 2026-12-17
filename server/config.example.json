@@ -1,0 +1,11 @@
+{
+  "app_name": "Recall",
+  "owners": { "me": "Me", "partner": "Partner" },
+  "bank_label": "bank",
+  "currency_symbol": "$",
+  "locale": "en-US",
+  "utc_offset_hours": 0,
+  "internal_transfers": "transfer to savings|transfer to card|^partner name$",
+  "savings": "^401k|^ira contribution|brokerage deposit",
+  "savings_label": "retirement and brokerage contributions"
+}

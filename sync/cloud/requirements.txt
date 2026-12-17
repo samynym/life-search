@@ -1,0 +1,3 @@
+# the cloud job's Python packages
+turbopuffer
+garminconnect   # unofficial Garmin Connect library, the same one the Mac uses

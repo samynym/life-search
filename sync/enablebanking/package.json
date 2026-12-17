@@ -1,0 +1,12 @@
+{
+  "name": "enable-banking-smoke",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "banks": "node --env-file=.env cli.mjs banks",
+    "auth": "node --env-file=.env cli.mjs auth",
+    "session": "node --env-file=.env cli.mjs session",
+    "balances": "node --env-file=.env cli.mjs balances",
+    "callback": "node --env-file=.env callback-server.mjs"
+  }
+}

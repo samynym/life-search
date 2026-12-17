@@ -1,0 +1,56 @@
+name: cloud-sync
+
+# The part of the recall sync that needs no Mac: Gmail, Investec, Enable Banking, balances, and Garmin once its tokens are a secret.
+# Off by default: set the repository variable CLOUD_SYNC_ENABLED to "true" to start the schedule (manual runs always work).
+# Use it only in a PRIVATE copy of this repo: Actions logs in a public repo are public.
+on:
+  schedule:
+    - cron: "0 4,10,16,22 * * *"   # every 6 hours (UTC)
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Days to re-read"
+        default: "3"
+      only:
+        description: "Sources to run (comma list)"
+        default: "gmail,investec,ebank,balances"
+
+concurrency:
+  group: cloud-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' || vars.CLOUD_SYNC_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: sync
+    env:
+      TZ: ${{ vars.RECALL_TZ || 'UTC' }}   # set to the Mac's time zone: per-day ids (balance-…-YYYY-MM-DD, networth-…) must match the Mac's
+      RECALL_DAYS: ${{ inputs.days || '3' }}
+      RECALL_ONLY: ${{ inputs.only || 'gmail,investec,ebank,balances' }}
+      EB_KEY_PATH: keys/private.key    # relative to enablebanking/; set here so a Mac path in its .env can't win
+      TURBOPUFFER_API_KEY: ${{ secrets.TURBOPUFFER_API_KEY }}
+      RECALL_KEYCHAIN_JSON: ${{ secrets.RECALL_KEYCHAIN_JSON }}
+      GMAIL_ACCOUNTS_JSON: ${{ secrets.GMAIL_ACCOUNTS_JSON }}
+      ENABLEBANKING_ENV: ${{ secrets.ENABLEBANKING_ENV }}
+      ENABLEBANKING_KEYS_TGZ: ${{ secrets.ENABLEBANKING_KEYS_TGZ }}
+      PLAID_ENV: ${{ secrets.PLAID_ENV }}
+      GARMIN_TOKENS_TGZ: ${{ secrets.GARMIN_TOKENS_TGZ }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: sync/cloud/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -q -r cloud/requirements.txt
+      - run: cloud/run_cloud.sh

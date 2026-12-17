@@ -1,0 +1,9 @@
+{
+  "name": "investec-smoke",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "balances": "op run --env-file=op.env -- node balances.mjs",
+    "balances:partner": "op run --env-file=op-partner.env -- node balances.mjs"
+  }
+}

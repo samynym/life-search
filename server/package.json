@@ -1,0 +1,1 @@
+{ "name": "me-search", "private": true, "engines": { "node": "22.x" }, "dependencies": { "@anthropic-ai/sdk": "^1.14.0" } }
