@@ -1,4 +1,4 @@
-# Recall
+# life-search
 
 A personal search engine over your own life: chats, mail, photos, bank transactions, fitness data and medical claims,
 indexed in [turbopuffer](https://turbopuffer.com) and searchable from Claude (or any MCP client).
